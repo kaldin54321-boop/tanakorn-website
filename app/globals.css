@@ -5922,6 +5922,266 @@ textarea:focus-visible {
   .support-ticks--inline { grid-template-columns: 1fr; }
 }
 
+/* -----------------------------------------
+   MALI GPU DEVELOPMENT INITIATIVE
+   ----------------------------------------- */
+.mali-announce {
+  margin-top: 20px;
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  border: 1px solid rgba(141, 220, 255, 0.3);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(141, 220, 255, 0.14), transparent 55%),
+    linear-gradient(145deg, rgba(10, 20, 30, 0.98), rgba(5, 10, 16, 0.99));
+  box-shadow: 0 0 44px rgba(141, 220, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.mali-announce-main { min-width: 0; }
+.mali-announce-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--frost);
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.mali-announce-kicker {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.mali-announce h2 {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 3vw, 23px);
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+.mali-announce p {
+  margin: 0;
+  max-width: 640px;
+  color: #d3e4ee;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.mali-announce-note {
+  margin-top: 6px !important;
+  color: var(--muted) !important;
+  font-size: 12.5px !important;
+}
+.mali-announce .button-secondary { white-space: nowrap; }
+
+.mali-initiative .section-heading { margin-bottom: 18px; }
+.mali-initiative .section-heading .mali-sub {
+  margin: 0;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.7;
+}
+.mali-intro { margin-bottom: 8px; }
+.mali-intro > p { color: #d3e4ee; }
+.support-section { scroll-margin-top: 90px; }
+.mali-label {
+  margin: 0 0 10px;
+  color: var(--frost);
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.mali-block { margin-top: 34px; }
+.mali-block-title {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+.mali-block .support-lead { margin: 0 0 18px; text-align: left; max-width: 720px; }
+
+.mali-gpu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.mali-gpu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid rgba(141, 220, 255, 0.2);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(141, 220, 255, 0.09), transparent 65%),
+    linear-gradient(145deg, rgba(141, 220, 255, 0.04), rgba(255, 255, 255, 0.01));
+}
+.mali-gpu-name {
+  color: var(--foreground);
+  font-family: monospace;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.mali-chip {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border: 1px solid rgba(141, 220, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(141, 220, 255, 0.07);
+  color: var(--frost);
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mali-other-card { margin-top: 12px; }
+.mali-other-card h3 { margin: 0; font-size: 15px; color: var(--foreground); }
+.mali-other-card .support-ticks { margin-top: 10px; }
+.mali-block > .cost-note { max-width: 720px; }
+
+.mali-why-grid { grid-template-columns: repeat(4, 1fr); }
+.mali-why-grid .feature-card { min-height: 0; }
+.mali-why-grid .feature-icon { margin-bottom: 16px; }
+.mali-help-card .mali-chip { margin-bottom: 12px; }
+
+.mali-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.mali-roadmap-card { padding: 26px 26px 22px; }
+.mali-roadmap {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mali-roadmap-step {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(141, 220, 255, 0.12);
+}
+.mali-roadmap-step:last-child { border-bottom: none; }
+.mali-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(141, 220, 255, 0.26);
+  border-radius: 10px;
+  background: rgba(141, 220, 255, 0.06);
+  color: var(--frost);
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 800;
+}
+.mali-step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.mali-step-head strong { font-size: 15px; color: var(--foreground); }
+.mali-step-body p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+
+.mali-fund-card {
+  margin-top: 26px;
+  padding: 28px 26px;
+  border: 1px solid rgba(141, 220, 255, 0.34);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 85% -10%, rgba(141, 220, 255, 0.16), transparent 55%),
+    linear-gradient(145deg, rgba(11, 22, 33, 0.99), rgba(5, 10, 16, 0.99));
+  box-shadow: 0 0 50px rgba(141, 220, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.mali-fund-eyebrow {
+  margin: 0 0 8px;
+  color: var(--frost);
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+.mali-fund-card h3 {
+  margin: 0 0 10px;
+  color: var(--foreground);
+  font-size: clamp(20px, 3.4vw, 26px);
+  letter-spacing: -0.02em;
+}
+.mali-fund-desc {
+  margin: 0 0 18px;
+  max-width: 640px;
+  color: #d3e4ee;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.mali-fund-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid rgba(141, 220, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(4, 9, 14, 0.5);
+}
+.mali-fund-target .cost-note { margin-top: 6px; }
+.mali-fund-amount {
+  margin: 0;
+  color: var(--frost);
+  font-family: monospace;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 20px rgba(141, 220, 255, 0.25);
+}
+.mali-fund-card > .cost-note { margin-top: 14px; }
+.mali-refs {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.mali-refs .text-link { font-size: 12.5px; }
+
+@media (max-width: 900px) {
+  .mali-why-grid { grid-template-columns: repeat(2, 1fr); }
+  .mali-gpu-grid { grid-template-columns: repeat(2, 1fr); }
+  .mali-fund-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .mali-announce { grid-template-columns: 1fr; padding: 20px; }
+  .mali-announce .button-secondary { width: 100%; justify-content: center; }
+  .mali-roadmap-step { grid-template-columns: 36px minmax(0, 1fr); }
+  .mali-step-num { width: 32px; height: 32px; }
+}
+@media (max-width: 520px) {
+  .mali-gpu-grid { grid-template-columns: 1fr; }
+  .mali-why-grid { grid-template-columns: 1fr; }
+}
+
 .frost-danger-hint {
   margin: 16px 0 0;
   color: var(--muted);

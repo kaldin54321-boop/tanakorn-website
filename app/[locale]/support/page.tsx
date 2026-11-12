@@ -36,6 +36,12 @@ const DONATION_LINKS = [
 ] as const;
 
 const DISCORD_URL = "https://discord.com/invite/ZhRXKY5VSE";
+const MESA_DOCS_URL = "https://docs.mesa3d.org/drivers/panfrost.html";
+const PANVK_DRIVER_URL = "https://github.com/FristOneRR/FristOneRR-Panvk-Driver";
+
+const MALI_GPUS = ["Mali-G610", "Mali-G615", "Mali-G710", "Mali-G720"] as const;
+const MALI_WHY_ICONS = ["🧩", "🎮", "📈", "✅"] as const;
+const MALI_HELP_ICONS = ["💰", "🤝", "🛠"] as const;
 
 const TIERS = [
   "❄ Frost Supporter",
@@ -139,6 +145,21 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
+      {/* Mali GPU announcement */}
+      <section className="mali-announce" aria-label={s.mali.annTitle}>
+        <div className="mali-announce-main">
+          <p className="mali-announce-badge">
+            <span className="status-dot" aria-hidden />
+            {s.mali.annBadge}
+          </p>
+          <p className="mali-announce-kicker">{s.mali.annTitle}</p>
+          <h2>{s.mali.annHeading}</h2>
+          <p>{s.mali.annDesc}</p>
+          <p className="mali-announce-note">{s.mali.annNote}</p>
+        </div>
+        <a href="#mali" className="button-secondary">{s.mali.annCta} →</a>
+      </section>
+
       {/* 2 — Why */}
       <section className="support-section">
         <div className="section-heading">
@@ -214,6 +235,133 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Mali GPU Development Initiative */}
+      <section id="mali" className="support-section mali-initiative">
+        <div className="section-heading">
+          <p className="frost-danger-eyebrow">{s.mali.eyebrow}</p>
+          <h2>❄ {s.mali.title}</h2>
+          <p className="mali-sub">{s.mali.sub}</p>
+        </div>
+
+        <div className="support-card mali-intro">
+          <p className="transparency-text">{s.mali.p1}</p>
+          <p className="transparency-text">{s.mali.p2}</p>
+          <p className="transparency-text">{s.mali.p3}</p>
+        </div>
+
+        <div className="mali-block">
+          <p className="mali-label">{s.mali.targetsLabel}</p>
+          <div className="mali-gpu-grid">
+            {MALI_GPUS.map((gpu) => (
+              <div key={gpu} className="mali-gpu-card">
+                <span className="mali-gpu-name">{gpu}</span>
+                <span className="mali-chip">{s.mali.priorityLabel}</span>
+              </div>
+            ))}
+          </div>
+          <div className="support-card mali-other-card">
+            <h3>{s.mali.otherTitle}</h3>
+            <ul className="support-ticks">
+              {s.mali.otherItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <p className="cost-note">{s.mali.caveat}</p>
+        </div>
+
+        <div className="mali-block">
+          <h3 className="mali-block-title">{s.mali.whyTitle}</h3>
+          <div className="features-grid mali-why-grid">
+            {s.mali.whyItems.map((item, idx) => (
+              <div key={item.title} className="feature-card">
+                <div className="feature-icon">{MALI_WHY_ICONS[idx]}</div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mali-block">
+          <h3 className="mali-block-title">{s.mali.helpTitle}</h3>
+          <p className="support-lead">{s.mali.helpDesc}</p>
+          <div className="features-grid features-grid--3">
+            {s.mali.helpItems.map((item, idx) => (
+              <div key={item.title} className="feature-card mali-help-card">
+                <div className="feature-icon">{MALI_HELP_ICONS[idx]}</div>
+                <span className="mali-chip">{item.tag}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mali-actions">
+            <a
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button-primary"
+            >
+              {s.mali.contactCta} →
+            </a>
+          </div>
+        </div>
+
+        <div className="support-card mali-roadmap-card">
+          <h3 className="mali-block-title">◐ {s.mali.roadmapTitle}</h3>
+          <ol className="mali-roadmap">
+            {s.mali.roadmapSteps.map((step, idx) => (
+              <li key={step.title} className="mali-roadmap-step">
+                <span className="mali-step-num" aria-hidden>{String(idx + 1).padStart(2, "0")}</span>
+                <div className="mali-step-body">
+                  <div className="mali-step-head">
+                    <strong>{step.title}</strong>
+                    {step.status ? <span className="mali-chip">{step.status}</span> : null}
+                  </div>
+                  <p>{step.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="cost-note">{s.mali.roadmapNote}</p>
+        </div>
+
+        <div className="mali-fund-card">
+          <p className="mali-fund-eyebrow">{s.mali.fundEyebrow}</p>
+          <h3>{s.mali.fundTitle}</h3>
+          <p className="mali-fund-desc">{s.mali.fundDesc}</p>
+          <div className="mali-fund-grid">
+            <div>
+              <p className="mali-label">{s.mali.fundListTitle}</p>
+              <ul className="support-ticks">
+                {s.mali.fundItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="mali-fund-target">
+              <p className="mali-label">{s.mali.fundTargetLabel}</p>
+              <p className="mali-fund-amount">{s.mali.fundTargetValue}</p>
+              <p className="cost-note">{s.mali.fundTargetNote}</p>
+            </div>
+          </div>
+          <a href="#methods" className="button-primary">{s.mali.fundCta} →</a>
+          <p className="cost-note">{s.mali.fundNote}</p>
+        </div>
+
+        <p className="mali-refs">
+          {s.mali.refsLabel}:{" "}
+          <a href={MESA_DOCS_URL} target="_blank" rel="noopener noreferrer" className="text-link">
+            {s.mali.refMesa}
+          </a>
+          <span aria-hidden> · </span>
+          <a href={PANVK_DRIVER_URL} target="_blank" rel="noopener noreferrer" className="text-link">
+            {s.mali.refDriver}
+          </a>
+        </p>
       </section>
 
       {/* 6 — Roadmap */}
