@@ -3165,6 +3165,119 @@ body {
   opacity: 0.45;
 }
 
+/* Release detail — support note with Download / Donate actions */
+.release-download-area--with-support {
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+.release-file-info {
+  text-align: center;
+}
+.release-file-info strong {
+  display: block;
+  font-size: 14px;
+}
+.release-file-info p {
+  margin-top: 4px !important;
+}
+.release-support-note {
+  max-width: 680px;
+  margin: 26px auto 18px !important;
+  color: var(--muted);
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-align: center;
+  opacity: 0.78 !important;
+}
+.release-support-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+.release-download-control {
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 380px;
+}
+.release-download-control:has(> .download-button) > .download-button {
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 380px;
+}
+.release-download-control:has(> .download-button) {
+  display: contents;
+}
+.release-download-control:has(> .download-button) > div,
+.release-download-control:has(> .download-button) > p {
+  flex: 0 0 100%;
+  width: 100%;
+  order: 2;
+  text-align: center;
+}
+.release-support-actions .download-button,
+.release-donate-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+.release-support-actions .download-button {
+  background: linear-gradient(135deg, #4c9df8, #2b7fdf);
+  color: #fff;
+  box-shadow: 0 12px 28px -14px rgba(59, 145, 240, 0.65);
+}
+.release-donate-button {
+  order: 1;
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 380px;
+  background: linear-gradient(135deg, #ff5858, #e42626);
+  color: #fff;
+  box-shadow: 0 12px 28px -14px rgba(230, 42, 42, 0.65);
+}
+.release-support-actions .download-button:not(:disabled):hover,
+.release-donate-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.release-action-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+@media (max-width: 560px) {
+  .release-support-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .release-download-control,
+  .release-donate-button,
+  .release-download-control:has(> .download-button) > .download-button,
+  .release-download-control:has(> .download-button) > div,
+  .release-download-control:has(> .download-button) > p {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
 
 /* --------------------------------------------
    Previous Releases

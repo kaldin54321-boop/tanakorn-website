@@ -11,6 +11,7 @@ type Props = {
   externalUrl?: string;
   initialDownloadCount?: number | null;
   locale?: string;
+  wrapperClassName?: string;
 };
 
 function formatBytes(bytes: number) {
@@ -26,6 +27,7 @@ export default function DownloadButton({
   isExternal = false,
   initialDownloadCount = null,
   locale = "en",
+  wrapperClassName = "",
 }: Props) {
   const dict = getDictionary(locale);
   const t = dict.downloadButton;
@@ -302,7 +304,10 @@ export default function DownloadButton({
   const hasSize = displaySize !== null && displaySize > 0;
 
   return (
-    <div style={{ width: "100%" }}>
+    <div
+      className={wrapperClassName || undefined}
+      style={wrapperClassName ? undefined : { width: "100%" }}
+    >
       {!downloading && !paused && progress === 0 && (
         <>
           <button
@@ -311,7 +316,10 @@ export default function DownloadButton({
             style={{ width: "100%" }}
             disabled={redirecting}
           >
-            {redirecting ? t.downloading : t.downloadApk}
+            <svg className="release-action-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>{redirecting ? t.downloading : t.downloadApk}</span>
           </button>
           <div style={{ marginTop: "10px", display: "flex", flexDirection: "column", gap: "4px", alignItems: "center" }}>
             <span style={{ fontSize: "13px", fontWeight: 800, color: "var(--frost)", letterSpacing: "0.03em" }}>

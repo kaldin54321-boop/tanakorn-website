@@ -92,18 +92,22 @@ export default async function ReleasePage({ params }: { params: Promise<{ locale
             <span>{dict.releaseDetail.releasedOn} {formatReleaseDate(release.release_date, locale)}</span>
           </div>
           {release.description && <div className="release-description" style={{ whiteSpace:"pre-line", wordBreak:"break-word", lineHeight:"1.7", color:"var(--muted)"}}>{release.description}</div>}
-          <div className="release-download-area">
+          <div className="release-download-area release-download-area--with-support">
             {release.file_path || (release as any).external_url ? (
               <>
-                <div>
+                <div className="release-file-info">
                   <strong>{release.file_name || `Winlator@Frost ${release.version}.apk`}</strong>
                   <p>APK • {release.architecture}{release.file_size !== null ? ` • ${formatFileSize(release.file_size, dict)}` : ""}</p>
                 </div>
-                <DownloadButton version={release.version} fileName={release.file_name || `Winlator@Frost-${release.version}.apk`} fileSize={release.file_size} isExternal={!!(release as any).external_url} externalUrl={(release as any).external_url || undefined} initialDownloadCount={(release as any).download_count ?? 0} locale={locale} />
-                <div className="view-release-support donation-card">
-                  <p className="donation-card-title">{dict.releaseDetail.supportHelp}</p>
-                  <p className="donation-card-text">{dict.common.donationText}</p>
-                  <Link href={`/${locale}/support`} className="button-secondary">{dict.common.learnMoreDonation}</Link>
+                <p className="release-support-note">{dict.releaseDetail.supportNote}</p>
+                <div className="release-support-actions">
+                  <DownloadButton version={release.version} fileName={release.file_name || `Winlator@Frost-${release.version}.apk`} fileSize={release.file_size} isExternal={!!(release as any).external_url} externalUrl={(release as any).external_url || undefined} initialDownloadCount={(release as any).download_count ?? 0} locale={locale} wrapperClassName="release-download-control" />
+                  <Link href={`/${locale}/support`} className="release-donate-button">
+                    <svg className="release-action-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 21s-7-4.35-9.5-8.5C.5 9 2.5 5 6.5 5c2 0 3.5 1 4.5 2.5C12 6 13.5 5 15.5 5c4 0 6 4 6 8 0 4.5-9.5 8-9.5 8Z" fill="currentColor" />
+                    </svg>
+                    <span>{dict.releaseDetail.donate}</span>
+                  </Link>
                 </div>
               </>
             ) : (
