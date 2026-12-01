@@ -4,6 +4,7 @@ import ShareButtons from "@/app/components/ShareButtons";
 import { GitHubLogo, GitLabLogo } from "@/app/components/RepoLogos";
 import { GITHUB_REPO_URL, GITLAB_REPO_URL } from "@/lib/repos";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { getStripeTierPrices } from "@/lib/i18n/stripe-prices";
 import { locales } from "@/lib/i18n/config";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -64,26 +65,28 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
   const t = dict.dangerModal;
   const s = dict.support;
 
-  // Stripe contributions are charged in USD, so the amounts stay in dollars for
-  // every language (the monthly cost tracker keeps its own currencies).
+  const stripePrices = getStripeTierPrices(locale);
+
+  // Stripe tiers are shown in each locale's currency; the payment links are
+  // unchanged and Stripe handles the checkout.
   const stripeTiers = [
     {
       name: s.stripeTier1Name,
-      amount: "$2",
+      amount: stripePrices[0],
       desc: s.stripeTier1Desc,
       href: "https://buy.stripe.com/test_bJe7sF0rr8ED3lqgcv5Ne03",
       popular: false,
     },
     {
       name: s.stripeTier2Name,
-      amount: "$5",
+      amount: stripePrices[1],
       desc: s.stripeTier2Desc,
       href: "https://buy.stripe.com/test_3cI00d6PP1cbf486BV5Ne02",
       popular: true,
     },
     {
       name: s.stripeTier3Name,
-      amount: "$10",
+      amount: stripePrices[2],
       desc: s.stripeTier3Desc,
       href: "https://buy.stripe.com/test_8x28wJ3DDdYX9JOe4n5Ne01",
       popular: false,
