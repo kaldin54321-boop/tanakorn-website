@@ -35,32 +35,6 @@ const DONATION_LINKS = [
   { href: "https://paypal.me/MUHAMMADINISMAIL", label: "PayPal", className: "paypal" },
 ] as const;
 
-// Stripe contributions are charged in USD, so the amounts stay in dollars for
-// every language (the existing monthly cost tracker keeps its own currencies).
-const STRIPE_TIERS = [
-  {
-    name: "Silent",
-    amount: "$2",
-    desc: "A coffee-sized thank-you",
-    href: "https://buy.stripe.com/test_bJe7sF0rr8ED3lqgcv5Ne03",
-    popular: false,
-  },
-  {
-    name: "Balanced",
-    amount: "$5",
-    desc: "Solid backing for ongoing work",
-    href: "https://buy.stripe.com/test_3cI00d6PP1cbf486BV5Ne02",
-    popular: true,
-  },
-  {
-    name: "Turbo",
-    amount: "$10",
-    desc: "Generous support - really helps",
-    href: "https://buy.stripe.com/test_8x28wJ3DDdYX9JOe4n5Ne01",
-    popular: false,
-  },
-] as const;
-
 const DISCORD_URL = "https://discord.com/invite/ZhRXKY5VSE";
 const MESA_DOCS_URL = "https://docs.mesa3d.org/drivers/panfrost.html";
 const PANVK_DRIVER_URL = "https://github.com/FristOneRR/FristOneRR-Panvk-Driver";
@@ -89,6 +63,32 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
   const dict = getDictionary(locale);
   const t = dict.dangerModal;
   const s = dict.support;
+
+  // Stripe contributions are charged in USD, so the amounts stay in dollars for
+  // every language (the monthly cost tracker keeps its own currencies).
+  const stripeTiers = [
+    {
+      name: s.stripeTier1Name,
+      amount: "$2",
+      desc: s.stripeTier1Desc,
+      href: "https://buy.stripe.com/test_bJe7sF0rr8ED3lqgcv5Ne03",
+      popular: false,
+    },
+    {
+      name: s.stripeTier2Name,
+      amount: "$5",
+      desc: s.stripeTier2Desc,
+      href: "https://buy.stripe.com/test_3cI00d6PP1cbf486BV5Ne02",
+      popular: true,
+    },
+    {
+      name: s.stripeTier3Name,
+      amount: "$10",
+      desc: s.stripeTier3Desc,
+      href: "https://buy.stripe.com/test_8x28wJ3DDdYX9JOe4n5Ne01",
+      popular: false,
+    },
+  ] as const;
 
   const whyCards = [
     { icon: "🌐", title: s.why1T, desc: s.why1D },
@@ -160,23 +160,18 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
       </section>
 
       {/* Stripe support — styled after the G-Helper support page */}
-      <section className="stripe-support" aria-label="Support Winlator@Frost with Stripe">
+      <section className="stripe-support" aria-label={s.stripeAria}>
         <div className="stripe-support-heading">
-          <h2>❤️ Keep Winlator@Frost free for everyone</h2>
-          <p className="stripe-support-lead">
-            Every Winlator@Frost update is the result of real work — building new features, supporting each new
-            Android device and GPU driver, hunting down bugs and answering questions from users all over the
-            world. If Frost has made Android gaming feel like <em>your</em> gaming, a small contribution keeps
-            the project moving forward.
-          </p>
+          <h2>{s.stripeTitle}</h2>
+          <p className="stripe-support-lead">{s.stripeLead}</p>
         </div>
         <div className="stripe-tier-grid">
-          {STRIPE_TIERS.map((tier) => (
+          {stripeTiers.map((tier) => (
             <div
               key={tier.name}
               className={`stripe-tier-card${tier.popular ? " stripe-tier-card--popular" : ""}`}
             >
-              {tier.popular ? <span className="stripe-tier-badge">Most popular</span> : null}
+              {tier.popular ? <span className="stripe-tier-badge">{s.stripePopular}</span> : null}
               <span className="stripe-tier-heart" aria-hidden>
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 21s-7-4.35-9.5-8.5C.5 9 2.5 5 6.5 5c2 0 3.5 1 4.5 2.5C12 6 13.5 5 15.5 5c4 0 6 4 4 7.5C19 16.65 12 21 12 21z" />
@@ -191,13 +186,13 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
                 rel="noopener noreferrer"
                 className={`stripe-tier-btn${tier.popular ? " stripe-tier-btn--primary" : ""}`}
               >
-                Support
+                {s.stripeCta}
               </a>
             </div>
           ))}
         </div>
         <div className="stripe-extras">
-          <p className="stripe-extras-label">OR SUPPORT ANOTHER WAY</p>
+          <p className="stripe-extras-label">{s.stripeOther}</p>
           <a href="#methods" className="stripe-extra-btn">
             Ko-fi · PayPal · Buy Me a Coffee <span aria-hidden>→</span>
           </a>
