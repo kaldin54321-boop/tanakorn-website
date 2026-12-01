@@ -5830,11 +5830,22 @@ textarea:focus-visible {
   font-weight: 500;
 }
 .stripe-tier-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   margin: 0 0 10px;
   color: var(--foreground);
   font-size: 36px;
   font-weight: 800;
   letter-spacing: -0.03em;
+  line-height: 1;
+}
+.stripe-tier-usd {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1;
 }
 .stripe-tier-desc {

@@ -1,7 +1,8 @@
 import type { Locale } from "./config";
 
 // Displayed Stripe tier amounts, converted from the USD tiers ($2 / $5 / $10)
-// at the December 2026 reference rate. Every amount ends in 0 or 5.
+// at the December 2026 reference rate. Every converted amount ends in 0 or 5;
+// the original USD amount is shown separately in the UI.
 // English and Arabic keep USD, and Chinese keeps CNY, matching the cost table.
 export const stripeTierPrices: Record<Locale, readonly [string, string, string]> = {
   en: ["$2", "$5", "$10"],
@@ -20,6 +21,8 @@ export const stripeTierPrices: Record<Locale, readonly [string, string, string]>
   pt: ["R$ 11,10", "R$ 27,80", "R$ 55,60"],
   ar: ["$2", "$5", "$10"],
 };
+
+export const stripeTierUsd = ["$2", "$5", "$10"] as const;
 
 export function getStripeTierPrices(locale: string): readonly [string, string, string] {
   if (locale in stripeTierPrices) return stripeTierPrices[locale as Locale];

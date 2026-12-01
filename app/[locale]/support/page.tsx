@@ -4,7 +4,7 @@ import ShareButtons from "@/app/components/ShareButtons";
 import { GitHubLogo, GitLabLogo } from "@/app/components/RepoLogos";
 import { GITHUB_REPO_URL, GITLAB_REPO_URL } from "@/lib/repos";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { getStripeTierPrices } from "@/lib/i18n/stripe-prices";
+import { getStripeTierPrices, stripeTierUsd } from "@/lib/i18n/stripe-prices";
 import { locales } from "@/lib/i18n/config";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -73,6 +73,7 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
     {
       name: s.stripeTier1Name,
       amount: stripePrices[0],
+      usd: stripeTierUsd[0],
       desc: s.stripeTier1Desc,
       href: "https://buy.stripe.com/test_bJe7sF0rr8ED3lqgcv5Ne03",
       popular: false,
@@ -80,6 +81,7 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
     {
       name: s.stripeTier2Name,
       amount: stripePrices[1],
+      usd: stripeTierUsd[1],
       desc: s.stripeTier2Desc,
       href: "https://buy.stripe.com/test_3cI00d6PP1cbf486BV5Ne02",
       popular: true,
@@ -87,6 +89,7 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
     {
       name: s.stripeTier3Name,
       amount: stripePrices[2],
+      usd: stripeTierUsd[2],
       desc: s.stripeTier3Desc,
       href: "https://buy.stripe.com/test_8x28wJ3DDdYX9JOe4n5Ne01",
       popular: false,
@@ -181,7 +184,12 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
                 </svg>
               </span>
               <h3 className="stripe-tier-name">{tier.name}</h3>
-              <p className="stripe-tier-amount">{tier.amount}</p>
+              <p className="stripe-tier-amount">
+                <span>{tier.amount}</span>
+                {tier.usd !== tier.amount ? (
+                  <span className="stripe-tier-usd">{tier.usd}</span>
+                ) : null}
+              </p>
               <p className="stripe-tier-desc">{tier.desc}</p>
               <a
                 href={tier.href}
