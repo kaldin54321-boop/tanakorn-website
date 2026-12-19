@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
 import GameStoresCarousel from "@/app/components/GameStoresCarousel";
+import FrostGuide from "@/app/components/FrostGuide";
 import WebsiteStructuredData from "@/app/components/WebsiteStructuredData";
 import { GitHubLogo, GitLabLogo } from "@/app/components/RepoLogos";
 import { GITHUB_REPO_URL, GITLAB_REPO_URL } from "@/lib/repos";
@@ -66,6 +67,54 @@ export default async function Home() {
 
   const latestNews =
     news.slice(0, 3);
+
+  const faqItems = [
+    {
+      q: "What is Winlator@Frost?",
+      a: "Winlator@Frost is a free, independently maintained Winlator mod based on the official Winlator by brunodev85. It adds features and improvements that the official release does not include, such as extra driver options, built-in game stores and more container customization.",
+    },
+    {
+      q: "How does Winlator@Frost work?",
+      a: "Winlator@Frost works as a Windows/PC emulator layer for Android. It runs supported Windows applications and games through a customized Wine environment inside a container, so you can launch them from shortcuts on your phone or tablet.",
+    },
+    {
+      q: "Is Winlator@Frost free?",
+      a: "Yes. Winlator@Frost is 100% free, and official downloads are available only through this website.",
+    },
+    {
+      q: "Who developed Winlator@Frost?",
+      a: "Winlator@Frost is developed by Tanakorn Phetsuan from Thailand, who has been the solo lead developer since 2024 after his cousin handed the project over to him. The project was originally created by PhryaNik, from its initial release in late 2023 until mid-2024, and Tanakorn has fully maintained it since then.",
+    },
+    {
+      q: "Is Winlator@Frost safe to use?",
+      a: "Yes — Winlator@Frost is free from malware and viruses. To stay safe, always download it from this official website only and avoid unofficial APK mirrors.",
+    },
+    {
+      q: "Does Winlator@Frost support all Android devices?",
+      a: "Winlator@Frost supports most Android devices, but it is not guaranteed to work on every device. Check the minimum and recommended system requirements above before downloading and installing it.",
+    },
+    {
+      q: "Does Winlator@Frost support all Windows applications?",
+      a: "Winlator@Frost supports many Windows applications and games, but not every title is guaranteed to run. Some apps and games need a specific environment or configuration to work properly.",
+    },
+    {
+      q: "How can I install and set up Winlator@Frost?",
+      a: "Download the latest Winlator@Frost APK from the Downloads page, open the downloaded file with your installer to install it, then launch the app and follow the first-time setup wizard to finish configuring your container.",
+    },
+    {
+      q: "Where can I report issues for Winlator@Frost?",
+      a: "You can get help and report issues by joining our community on Discord, where other users and developers can assist you.",
+    },
+  ];
+  const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
 
   return (
     <main>
@@ -518,7 +567,13 @@ export default async function Home() {
 
 </section>
 
+<FrostGuide locale="en" releases={releases} />
+
 <section className="faq-section">
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+  />
 
   <div className="section-heading">
     <p>FAQ</p>
@@ -526,52 +581,12 @@ export default async function Home() {
   </div>
 
   <div className="faq-grid">
-
-    <details className="faq-card" open>
-      <summary>What is Winlator@Frost?</summary>
-      <p>Winlator@Frost is the most advanced Winlator mod based on the Winlator offical by brunodev85 that have many additional features that the Winlator offical doesn&apos;t have it</p>
-    </details>
-
-    <details className="faq-card">
-      <summary>How the Winlator@Frost are working?</summary>
-      <p>Winlator@Frost are work as a PC/Windows emulator and it&apos;s ready to letting you playing many of powerful PC games and even AAA games are playable too in this Winlator mod</p>
-    </details>
-
-    <details className="faq-card">
-      <summary>Is Winlator@Frost free?</summary>
-      <p>The Winlator@Frost are 100% free until forever and the downloads are only through this website</p>
-    </details>
-
-    <details className="faq-card">
-      <summary>Who developed the Winlator@Frost?</summary>
-      <p>Winlator@Frost are being developed by a solo developer which is Tanakorn Phetsuan who are from Thailand, he is the only lead developer of the Winlator@Frost since 2024 after his cousin passed the project to him. Originally it was made by PhryaNik, from the initial release in late 2023 until mid 2024 and after that the project have been fully hold by Tanakorn until today</p>
-    </details>
-
-    <details className="faq-card">
-      <summary>Is Winlator@Frost safe to use?</summary>
-      <p>Yes, the Winlator@Frost are 100% safe to use and it&apos;s free from any malware or virus, but you should always download the Winlator@Frost from this official website only</p>
-    </details>
-
-    <details className="faq-card">
-      <summary>Is Winlator@Frost support all Android devices?</summary>
-      <p>Winlator@Frost are support most of Android devices but it&apos;s not guaranteed to work on all Android devices, so you should check the requirements before downloading and installing the Winlator@Frost</p>
-    </details>
-
-    <details className="faq-card">
-      <summary>Is Winlator@Frost support all Windows applications?</summary>
-      <p>For now, the Winlator@Frost are mostly support many of Windows applications but it&apos;s not guaranteed that all of Windows applications and games are supported and should be working. Because some of apps and games need a specific environment and configuration to run properly.</p>
-    </details>
-
-    <details className="faq-card">
-      <summary>How can I install and setup the Winlator@Frost?</summary>
-      <p>You can download the latest version of Winlator@Frost from our official website. Simply click on the download button and wait until the download is complete and then open the downloaded apk file with installer to install it. After that, open the app and you should follow the first-time setup wizard to complete the setup.</p>
-    </details>
-
-    <details className="faq-card">
-      <summary>Where can I report issues for Winlator@Frost?</summary>
-      <p>If you need any support or have any questions and wanting to report issues about Winlator@Frost, you can simply by joining our community on Discord to get help from other users and developers.</p>
-    </details>
-
+    {faqItems.map((item, index) => (
+      <details key={item.q} className="faq-card" open={index === 0}>
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
   </div>
 
 </section>

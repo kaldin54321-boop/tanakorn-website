@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
-import { HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import ViewTracker from "./components/ViewTracker";
 import DonationDangerModal from "./components/DonationDangerModal";
 import "./globals.css";
@@ -8,6 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
+  description: HOME_DESCRIPTION,
   title: {
     default: HOME_TITLE,
     template: `%s | ${SITE_NAME}`,
@@ -15,6 +16,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 

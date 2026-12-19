@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = createPageMetadata({
   title: "Downloads",
   description:
-    "Download official Winlator@Frost releases for Android, including the latest version and previous releases.",
+    "Download the latest Winlator@Frost APK for Android, plus previous releases with version notes, architecture and download counts.",
   path: "/downloads",
 });
 

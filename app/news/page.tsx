@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = createPageMetadata({
   title: "News",
   description:
-    "Latest Winlator@Frost news, announcements, release updates, and development information.",
+    "Latest Winlator@Frost news, announcements, release updates and development information from the official Frost team.",
   path: "/news",
 });
 

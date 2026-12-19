@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GameStoresCarousel from "@/app/components/GameStoresCarousel";
+import FrostGuide from "@/app/components/FrostGuide";
 import WebsiteStructuredData from "@/app/components/WebsiteStructuredData";
 import { GitHubLogo, GitLabLogo } from "@/app/components/RepoLogos";
 import { GITHUB_REPO_URL, GITLAB_REPO_URL } from "@/lib/repos";
@@ -68,6 +69,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const latestRelease = releases[0] ?? null;
   const latestNews = news.slice(0, 3);
+
+  const faqItems = [
+    { q: dict.home.faqQ1, a: dict.home.faqA1 },
+    { q: dict.home.faqQ2, a: dict.home.faqA2 },
+    { q: dict.home.faqQ3, a: dict.home.faqA3 },
+    { q: dict.home.faqQ4, a: dict.home.faqA4 },
+    { q: dict.home.faqQ5, a: dict.home.faqA5 },
+    { q: dict.home.faqQ6, a: dict.home.faqA6 },
+    { q: dict.home.faqQ7, a: dict.home.faqA7 },
+    { q: dict.home.faqQ8, a: dict.home.faqA8 },
+    { q: dict.home.faqQ9, a: dict.home.faqA9 },
+  ];
+  const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
 
   return (
     <main>
@@ -243,7 +265,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      <FrostGuide locale={locale} releases={releases} />
+
       <section className="faq-section">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+        />
         <div className="section-heading"><p>{dict.home.faqTitle}</p><h2>{dict.home.faqAbout}</h2></div>
         <div className="faq-grid">
           <details className="faq-card" open><summary>{dict.home.faqQ1}</summary><p>{dict.home.faqA1}</p></details>

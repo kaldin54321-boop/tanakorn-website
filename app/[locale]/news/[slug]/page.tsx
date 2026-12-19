@@ -40,6 +40,9 @@ export async function generateMetadata({
       `${article.title} - Winlator@Frost news and updates.`
     ),
     path: `/${locale}/news/${article.slug}`,
+    type: "article",
+    publishedTime: article.published_at ?? undefined,
+    modifiedTime: article.updated_at ?? article.published_at ?? undefined,
   });
 }
 
