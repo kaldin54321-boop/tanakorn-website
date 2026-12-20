@@ -6013,10 +6013,16 @@ textarea:focus-visible {
   font-size: 13.5px;
   line-height: 1.45;
 }
+.stripe-tier-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+}
 .stripe-tier-btn {
   display: block;
   width: 100%;
-  margin-top: auto;
   padding: 11px 16px;
   border: 1px solid rgba(141, 220, 255, 0.2);
   border-radius: 8px;
@@ -6040,6 +6046,14 @@ textarea:focus-visible {
 .stripe-tier-btn--primary:hover {
   background: var(--frost-light);
   border-color: var(--frost-light);
+}
+.stripe-tier-btn--paypal {
+  border-color: rgba(0, 112, 186, 0.45);
+  background: rgba(0, 112, 186, 0.12);
+}
+.stripe-tier-btn--paypal:hover {
+  background: rgba(0, 112, 186, 0.24);
+  border-color: #009cde;
 }
 .stripe-extras {
   margin-top: 40px;

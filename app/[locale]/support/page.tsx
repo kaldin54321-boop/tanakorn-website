@@ -67,8 +67,8 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
 
   const stripePrices = getStripeTierPrices(locale);
 
-  // Stripe tiers are shown in each locale's currency; the payment links are
-  // unchanged and Stripe handles the checkout.
+  // Tiers are shown in each locale's currency; the payment links are
+  // unchanged and Stripe/PayPal handle the checkout.
   const stripeTiers = [
     {
       name: s.stripeTier1Name,
@@ -76,6 +76,7 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
       usd: stripeTierUsd[0],
       desc: s.stripeTier1Desc,
       href: "https://buy.stripe.com/test_bJe7sF0rr8ED3lqgcv5Ne03",
+      paypalHref: "https://www.paypal.com/ncp/payment/VE6RFA4TJ8E66",
       popular: false,
     },
     {
@@ -84,6 +85,7 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
       usd: stripeTierUsd[1],
       desc: s.stripeTier2Desc,
       href: "https://buy.stripe.com/test_3cI00d6PP1cbf486BV5Ne02",
+      paypalHref: "https://www.paypal.com/ncp/payment/RJ7YPZ4LSYXHW",
       popular: true,
     },
     {
@@ -92,6 +94,7 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
       usd: stripeTierUsd[2],
       desc: s.stripeTier3Desc,
       href: "https://buy.stripe.com/test_8x28wJ3DDdYX9JOe4n5Ne01",
+      paypalHref: "https://www.paypal.com/ncp/payment/QTWUA8D7GMBTA",
       popular: false,
     },
   ] as const;
@@ -191,14 +194,24 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
                 ) : null}
               </p>
               <p className="stripe-tier-desc">{tier.desc}</p>
-              <a
-                href={tier.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`stripe-tier-btn${tier.popular ? " stripe-tier-btn--primary" : ""}`}
-              >
-                {s.stripeCta}
-              </a>
+              <div className="stripe-tier-actions">
+                <a
+                  href={tier.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`stripe-tier-btn${tier.popular ? " stripe-tier-btn--primary" : ""}`}
+                >
+                  {s.stripeCta}
+                </a>
+                <a
+                  href={tier.paypalHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="stripe-tier-btn stripe-tier-btn--paypal"
+                >
+                  {s.stripePayPalCta}
+                </a>
+              </div>
             </div>
           ))}
         </div>
